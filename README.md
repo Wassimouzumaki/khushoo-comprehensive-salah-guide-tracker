@@ -1,6 +1,6 @@
 # Religious Text Study App
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Wassimouzumaki/khushoo-comprehensive-salah-guide-tracker)
 
 A modern, mobile-first web app for reading, studying, and engaging with sacred texts. Features AI-powered reflections, reading plans, quizzes, highlights, bookmarks, and progress tracking. Built with a focus on spiritual growth, cross-device sync, and smooth UX.
 
@@ -85,7 +85,7 @@ This:
 2. Builds frontend (`vite build`)
 3. Deploys via Wrangler
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Wassimouzumaki/khushoo-comprehensive-salah-guide-tracker)
 
 **Post-Deploy**:
 - Set Convex production URL in Cloudflare env vars
