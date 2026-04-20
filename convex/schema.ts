@@ -200,8 +200,7 @@ const applicationTables = {
     chapterNumber: v.number(),
     verseNumber: v.number(),
     verseText: v.string(),
-  }).index("by_date", ["date"]),
-  chapterReads: defineTable({
+  }).index("by_date", ["date"]),  chapterReads: defineTable({
     userId: v.id("users"),
     bookId: v.string(),
     chapterNumber: v.number(),
@@ -209,8 +208,17 @@ const applicationTables = {
   })
     .index("by_userId", ["userId"])
     .index("by_userId_readAt", ["userId", "readAt"]),
-};
 
+  dailyPrayers: defineTable({
+    userId: v.id("users"),
+    date: v.string(), // YYYY-MM-DD
+    fajr: v.boolean(),
+    dhuhr: v.boolean(),
+    asr: v.boolean(),
+    maghrib: v.boolean(),
+    isha: v.boolean(),
+  }).index("by_userId_date", ["userId", "date"]),
+};
 export default defineSchema({
   ...authTables,
   ...applicationTables,

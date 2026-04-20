@@ -1,12 +1,57 @@
 export type Language = string;
-
 export const translations: Record<string, Record<string, string>> = {
+  ar: {
+    home: "الرئيسية",
+    read: "الموسوعة",
+    search: "البحث",
+    favorites: "المحفوظات",
+    plans: "المسارات",
+    settings: "الإعدادات",
+    highlight: "تمحيص",
+    bookmark: "إشارة",
+    share: "مشاركة",
+    note: "ملاحظة",
+    explain: "شرح",
+    aiChat: "المرشد الذكي",
+    aiReflection: "تأمل",
+    askQuestion: "اسأل عن أحكام الصلاة...",
+    theme: "المظهر",
+    fontSize: "حجم الخط",
+    language: "اللغة",
+    currentStreak: "الالتزام الحالي",
+    bestStreak: "أفضل التزام",
+    days: "أيام",
+    startPlan: "ابدأ المسار",
+    continuePlan: "متابعة",
+    dayOf: "اليوم {current} من {total}",
+    takeQuiz: "اختبار",
+    score: "النتيجة",
+    correct: "صحيح!",
+    incorrect: "غير صحيح",
+    weeklySummary: "ملخص الأسبوع",
+    prayerTracker: "متابع الصلوات",
+    fajr: "الفجر",
+    dhuhr: "الظهر",
+    asr: "العصر",
+    maghrib: "المغرب",
+    isha: "العشاء",
+    wisdomOfDay: "حكمة اليوم",
+    onboardingSkip: "تخطي",
+    onboardingNext: "التالي",
+    onboardingGetStarted: "ابدأ الآن",
+    onboardingSlide1Title: "تعلم أحكام الصلاة",
+    onboardingSlide1Desc: "اكتشف أركان، سنن، ومبطلات الصلاة من خلال موسوعة شاملة ومنظمة.",
+    onboardingSlide2Title: "المرشد الذكي",
+    onboardingSlide2Desc: "احصل على إجابات فورية وتأملات روحانية تساعدك على الخشوع.",
+    onboardingSlide3Title: "تابع صلواتك",
+    onboardingSlide3Desc: "حافظ على صلواتك الخمس وابنِ عادات روحانية مستدامة.",
+  },
   en: {
     home: "Home",
-    read: "Read",
+    read: "Encyclopedia",
     search: "Search",
     favorites: "Favorites",
-    plans: "Reading Plans",
+    plans: "Learning Paths",
     settings: "Settings",
     highlight: "Highlight",
     bookmark: "Bookmark",
@@ -22,7 +67,7 @@ export const translations: Record<string, Record<string, string>> = {
     currentStreak: "Current Streak",
     bestStreak: "Best Streak",
     days: "days",
-    startPlan: "Start Plan",
+    startPlan: "Start Path",
     continuePlan: "Continue",
     dayOf: "Day {current} of {total}",
     takeQuiz: "Take Quiz",
@@ -30,33 +75,20 @@ export const translations: Record<string, Record<string, string>> = {
     correct: "Correct!",
     incorrect: "Incorrect",
     weeklySummary: "Weekly Summary",
-    weeklyChaptersRead: "Chapters read",
-    weeklyVersesHighlighted: "Verses highlighted",
-    weeklyNotesWritten: "Notes written",
-    weeklyStreakDays: "Days active this week",
-    weeklyAiInteractions: "AI interactions",
-    weekOf: "Week of",
-    weeklySummaryLoading: "Loading activity...",
-    onboardingSkip: "Skip",
-    onboardingNext: "Next",
-    onboardingGetStarted: "Get started",
-    onboardingSlide1Title: "Read and study",
-    onboardingSlide1Desc: "Explore daily verses, read chapters, highlight passages, and add notes to deepen your understanding.",
-    onboardingSlide2Title: "AI companion",
-    onboardingSlide2Desc: "Ask questions, get reflections, and AI-powered explanations to guide your spiritual growth.",
-    onboardingSlide3Title: "Plans and progress",
-    onboardingSlide3Desc: "Follow reading plans, take quizzes, track your streak, and see your weekly summary.",
+    prayerTracker: "Prayer Tracker",
+    fajr: "Fajr",
+    dhuhr: "Dhuhr",
+    asr: "Asr",
+    maghrib: "Maghrib",
+    isha: "Isha",
+    wisdomOfDay: "Wisdom of the Day",
   },
 };
-
 export function detectLanguage(): string {
-  if (typeof navigator === "undefined") return "en";
-  const browserLang = navigator.language.split("-")[0];
-  return translations[browserLang] ? browserLang : "en";
+  return "ar"; // Hardcoded Arabic as default for Khushoo
 }
-
 export function t(lang: string, key: string, params?: Record<string, string | number>): string {
-  let text = translations[lang]?.[key] ?? translations.en?.[key] ?? key;
+  let text = translations[lang]?.[key] ?? translations.ar?.[key] ?? key;
   if (params) {
     Object.entries(params).forEach(([k, v]) => {
       text = text.replace(`{${k}}`, String(v));
@@ -64,7 +96,6 @@ export function t(lang: string, key: string, params?: Record<string, string | nu
   }
   return text;
 }
-
 export function addLanguage(code: string, strings: Record<string, string>) {
   translations[code] = strings;
 }
